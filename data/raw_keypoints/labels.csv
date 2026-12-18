@@ -1,0 +1,28 @@
+﻿source_id,class_id,label,subset,view,frames,fps,in_sec,out_sec,credit,original_title,source_url,source_format,native_fps_avg
+SQ01,0,스쿼트,train,front,72,30,0.0,2.4,SELF,A 20-Minute Legs Workout in Just 6 Moves,https://www.self.com/gallery/6-moves-20-minute-leg-workout,GIF,25.0
+SQ02,0,스쿼트,train,front,63,30,2.2,4.3,Women’s Health,"This Strength Move Is A Nonnegotiable For Building Your Glutes And Legs, Trainers Say",https://www.womenshealthmag.com/fitness/a19904135/types-of-squats/,MP4,23.98
+SQ03,0,스쿼트,train,front,52,30,1.36667,3.1,Peloton,Bored of Squats? Switch Up Your Workout Routine with These 22 Variations,https://www.onepeloton.com/en-AU/blog/squat-variations,GIF,29.9
+SQ04,0,스쿼트,val,front,71,30,0.0,2.36667,PureWow,34 Lower Body Exercises for Leg Day and Beyond,https://www.purewow.com/wellness/lower-body-exercises,GIF,5.88
+SQ05,0,스쿼트,train,front,116,30,0.0,3.86667,Planet Fitness,11 entrenamientos de peso corporal para principiantes,https://www.planetfitness.com/es/blog/articles/11-bodyweight-workouts-for-beginners,GIF,29.89
+SQ06,0,스쿼트,train,diagonal,81,30,16.9,19.6,CPT Matthew Holfinger / DVIDS,Body Weight Squat,https://www.dvidshub.net/video/548443/body-weight-squat,MP4,29.97
+SQ07,0,스쿼트,train,diagonal,96,30,0.0,3.2,SELF,The 8 Best Strength-Training Exercises for Beginners,https://www.self.com/story/8-strength-exercises,GIF,12.19
+SQ08,0,스쿼트,train,side,106,30,0.2,3.73333,SELF,An Effective Total-Body Workout For Beginners,https://www.self.com/story/total-body-workout-for-beginners,GIF,10.0
+SQ09,0,스쿼트,val,side,82,30,0.0,2.72,Danielflefil / Wikimedia Commons,Bodyweight Squats.gif,https://commons.wikimedia.org/wiki/File:Bodyweight_Squats.gif,GIF,25.0
+LU01,1,포워드 런지,train,front,98,30,0.0,3.26667,Make a GIF · Back to Basics with Holly Rilinger,How to Do a Forward Lunge | Back to Basics with Holly Rilinger on Make a GIF,https://makeagif.com/gif/how-to-do-a-forward-lunge-back-to-basics-with-holly-rilinger-yYC92C,MP4,25.0
+LU02,1,포워드 런지,train,diagonal,127,30,5.43333,9.66667,Physitrack,Alternating forward lunges - step forwards and back (exercise video),https://au.physitrack.com/home-exercise-video/alternating-forward-lunges---step-forwards-and-back,MP4,25.0
+LU03,1,포워드 런지,val,diagonal,78,30,3.23333,5.83333,Nerd Fitness,How to Do a Lunge (Forward & Reverse) | Nerd Fitness,https://www.nerdfitness.com/blog/how-to-do-a-lunge/,GIF,12.76
+LU04,1,포워드 런지,train,diagonal,107,30,14.1,17.66667,CPT Matthew Holfinger / DVIDS,Stationary Forward Lunge,https://www.dvidshub.net/video/551832/stationary-forward-lunge,MP4,29.97
+LU05,1,포워드 런지,train,side,97,30,0.0,3.23333,Runner’s World,Why lunges are one of the best strength moves a runner can do,https://www.runnersworld.com/uk/training/cross-training/a42669219/lunges/,MP4,23.98
+LU06,1,포워드 런지,train,side,104,30,2.96667,6.43333,Women’s Health,You Asked: Forward vs. Reverse Lunges – Which One's Better for Your Bod?,https://www.womenshealthmag.com/uk/fitness/a33293271/forward-vs-reverse-lunges/,MP4,29.97
+LU07,1,포워드 런지,train,side,123,30,0.13333,4.23333,SELF,A Fun and Simple Full-Body Strength Workout for Beginners,https://www.self.com/gallery/beginner-workout-at-home-with-no-equipment,GIF,24.76
+LU08,1,포워드 런지,train,diagonal,51,30,0.0,1.7,O2 Fitness Clubs / GIPHY,Workout Health GIF by O2 Fitness Clubs - Find & Share on GIPHY,https://giphy.com/gifs/o2fitnessclubs-workout-sweat-squat-vVfnKcyYai9KxL1tCf,GIF,10.0
+LU09,1,포워드 런지,val,side,90,30,0.23333,3.23333,Coach,Learn How To Do A Lunge With Perfect Form Using This Step-By-Step Guide For Beginners,https://www.coachweb.com/exercises/leg-exercises/197/lunge,MP4,25.0
+SC01,2,스탠딩 사이드 크런치,train,front,81,30,0.0,2.7,Women’s Health UK,Do these 17 standing ab exercises for a stronger core and harder abs,https://www.womenshealthmag.com/uk/fitness/strength-training/a64563996/standing-ab-exercises/,MP4,23.98
+SC02,2,스탠딩 사이드 크런치,val,front,65,30,4.43333,6.6,I FORM,Stående side crunch – stående mageøvelser,https://iform.nu/trening/online-trening/ovelser/staende-side-crunch-staende-mageovelser,MP4,50.0
+SC03,2,스탠딩 사이드 크런치,train,front,51,30,29.46667,31.16667,Physitrack,"Side crunch in standing with knee lifts (""Crunch to side"" Core/abdominal strengthening, with knee lifts, hands behind head, standing) (exercise video)",https://us.physitrack.com/home-exercise-video/side-crunch-in-standing,MP4,25.0
+SC04,2,스탠딩 사이드 크런치,train,front,71,30,1.03333,3.4,SELF,16 Great Oblique Exercises to Fire Up Your Side Abs,https://www.self.com/gallery/obliques-exercises,GIF,10.0
+SC05,2,스탠딩 사이드 크런치,train,front,38,30,0.0,1.26667,Peloton,Don’t Skip Side Crunches During Your Next Core Session. Here's Why—and How to Do Them Right,https://www.onepeloton.com/blog/side-crunches,GIF,29.95
+SC06,2,스탠딩 사이드 크런치,train,front,32,30,0.0,1.06667,Flab Fix / FF Coach,How to Do Standing Side Crunch Exercise Properly - Flabfix,https://flabfix.com/how-to-do-standing-side-crunch-exercise-properly/,GIF,33.33
+SC07,2,스탠딩 사이드 크런치,val,front,31,30,1.03333,2.06667,Redefining Strength,How To Do A Standing Oblique Crunch: Proper Form and Tips,https://redefiningstrength.com/exercises/standing-oblique-crunch/,MP4,30.0
+SC08,2,스탠딩 사이드 크런치,train,front,41,30,1.6,2.96,GoodLooker,"Топ-20 упражнений для похудения живота стоя: без прыжков, без приседаний и без планок",https://goodlooker.ru/uprazhneniya-dlya-zhivota-stoya.html,GIF,5.41
+SC09,2,스탠딩 사이드 크런치,train,diagonal,46,30,0.0,1.52,SELF,"The Standing Abs Workout For A Strong, Firm Core",https://www.self.com/story/standing-abs-workout-for-a-strong-firm-core,GIF,25.0

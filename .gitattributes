@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.npy binary
+*.npz binary
+*.pt binary
+*.png binary
+*.csv text eol=lf
+*.html text eol=lf
+*.ipynb text eol=lf
+
+data/output/demo.html linguist-generated=true
