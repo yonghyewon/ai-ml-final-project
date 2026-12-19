@@ -10,7 +10,7 @@ import torch
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from utils.visualize import scene, write_html
+from utils.visualize import scene, write_html, open_viewer
 
 from scripts.p1_2_post_processing import CLASSES, ROOT, RUN, load_test, read_group, up
 from scripts.p2_create_dataset import raw_input, relation_input
@@ -136,7 +136,29 @@ def export_viewer(model, source, dev_meta, dev_raw, test_meta, test_points, prob
     return write_html(RUN / "demo.html", scenes, CLASSES, source)
 
 
-def evaluate(trained=False, compare=False):
+def classify_motion(model, raw, label=None):
+    """추가 영상과 좌표 파일을 같은 K7 입력으로 바꾼다."""
+    if raw.ndim != 3 or raw.shape[1:] != (33, 3) or not np.isfinite(raw).all():
+        raise ValueError("새 입력에는 (프레임, 33, 3) 크기의 관절 좌표가 필요합니다.")
+    v = up(raw)
+    q = predict(model, relation_input(v))
+    return scene(v, q, "new", label)
+
+
+def launch(page, model, *, notebook=False):
+    """화면을 만든 K7을 새 영상에도 그대로 쓴다."""
+    from scripts.p1_create_raw_keypoints import extract
+
+    def analyze(video):
+        raw, offset = extract(video, with_offset=True)
+        result = classify_motion(model, raw)
+        result["offset"] = offset
+        return result
+
+    return open_viewer(page, analyze, notebook=notebook)
+
+
+def evaluate(trained=False, compare=False, *, display=None):
     torch.set_num_threads(1)
     folder = RUN if trained else ROOT / "checkpoints"
     model = load_model(folder / "K7.pt")
@@ -159,6 +181,8 @@ def evaluate(trained=False, compare=False):
     file = export_viewer(
         model, "data/output/K7.pt" if trained else "checkpoints/K7.pt", dev_meta, raw, test_meta, points, prob
     )
+    if display:
+        launch(file, model, notebook=display == "notebook")
     return file
 
 
@@ -180,13 +204,10 @@ def new_motion(video=None, keypoints=None, label=None, trained=False):
     else:
         with np.load(keypoints, allow_pickle=False) as data:
             v = data["NEW"].astype("float32")
-    if v.ndim != 3 or v.shape[1:] != (33, 3) or not np.isfinite(v).all():
-        raise ValueError("p1에서 생성한 새 영상 좌표를 지정하세요.")
-    v = up(v)
-    q = predict(model, relation_input(v))
-    p = q.mean(0)
+    result = classify_motion(model, v, label)
+    p = np.asarray(result["mean"])
     print("새 영상 예측", CLASSES[p.argmax()], f"{p.max():.1%}")
-    return write_html(RUN / "new.html", {"NEW": scene(v, q, "new", label)}, CLASSES, source)
+    return write_html(RUN / "new.html", {"NEW": result}, CLASSES, source)
 
 
 if __name__ == "__main__":
@@ -201,6 +222,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--label", type=int, choices=range(3), help="선택. 0 스쿼트, 1 런지, 2 크런치"
     )
+    parser.add_argument("--export-only", action="store_true", help="평가 결과만 저장하고 종료")
     args = parser.parse_args()
     if args.video or args.keypoints:
         if args.compare:
@@ -211,4 +233,4 @@ if __name__ == "__main__":
             parser.error("--label은 새 입력의 정답에만 사용합니다.")
         if args.compare and not args.trained:
             parser.error("A, D, K7 재학습 결과는 --trained --compare로 비교하세요.")
-        evaluate(args.trained, args.compare)
+        evaluate(args.trained, args.compare, display=None if args.export_only else "browser")

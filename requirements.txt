@@ -6,3 +6,9 @@ matplotlib>=3.8,<4
 ipython>=8,<10
 ipykernel>=6.29,<8
 nbformat>=5.10,<6
+
+# 새 영상 평가
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+jax<=0.7.1
+jaxlib<=0.7.1

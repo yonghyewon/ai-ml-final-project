@@ -8,7 +8,7 @@ import numpy as np
 OUT = Path(__file__).resolve().parents[1] / "data" / "output" / "new_keypoints.npz"
 
 
-def extract(video):
+def extract(video, *, with_offset=False):
     path = Path(video).expanduser()
     if not path.is_file():
         raise FileNotFoundError(f"동영상 파일을 찾을 수 없습니다. {path}")
@@ -17,9 +17,11 @@ def extract(video):
         import mediapipe as mp
     except ImportError as e:
         raise ImportError(
-            "새 영상에만 python -m pip install -r requirements-video.txt 가 필요합니다."
+            "새 영상에만 python -m pip install -r requirements.txt 가 필요합니다."
         ) from e
     cap = cv2.VideoCapture(str(path))
+    # 휴대폰의 세로 촬영 정보를 반영한 프레임을 읽는다.
+    cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)
     coords, valid = [], []
     try:
         fps = cap.get(cv2.CAP_PROP_FPS)
@@ -57,7 +59,9 @@ def extract(video):
         raise ValueError("전신이 보이는 구간이 1초 미만입니다.")
     target = np.arange(n) / 30
     x = np.column_stack([np.interp(target, times, col) for col in raw.T])
-    return x.astype("float32").reshape(-1, 33, 3)
+    pose = x.astype("float32").reshape(-1, 33, 3)
+    # 시작에 사람이 안 잡히면 첫 검출 시점부터 원본과 3D를 맞춘다.
+    return (pose, valid[0] / fps) if with_offset else pose
 
 
 def main(video):
