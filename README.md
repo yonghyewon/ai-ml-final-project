@@ -4,30 +4,39 @@
 
 [**3D 시각화 HTML 다운로드**](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)　[**전체 프로젝트 다운로드**](https://github.com/yonghyewon/ai-ml-final-project/archive/refs/heads/main.zip)
 
-**바로 실행하려면** [demo.zip](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)을 내려받아 압축을 푼 뒤 **demo.html**을 Chrome 또는 Edge로 연다. **영상 추가**를 누르면 내 영상도 평가할 수 있다. 파일 안에 관절 추출기와 K7 모델이 들어 있어 다운로드 후에는 Python 설치나 인터넷 연결이 필요 없다.
-
-재학습하거나 Python으로 결과를 재현하려면 전체 프로젝트를 내려받아 압축을 푼다. 아래 경로는 `README.md`가 있는 폴더를 기준으로 한다.
+**노트북으로 실행할 때는 전체 프로젝트 ZIP을 내려받아 압축을 푼다.** 두 노트북 모두 첫 코드 셀에서 필요한 패키지를 설치한다. 아래 경로는 `README.md`가 있는 폴더를 기준으로 한다.
 
 | 목적 | 열 파일 | 실행 방법 |
 |---|---|---|
-| 새 영상 평가, 테스트 12편과 검증 6편 재생 | [data/output/demo.html](data/output/demo.html) | 압축을 푼 뒤 브라우저에서 열기. 3번 참고 |
-| 전체 실험과 재학습 | [scripts/Experiments.ipynb](scripts/Experiments.ipynb) | 1번 설치 후 VS Code에서 **모두 실행** |
-| 제출한 K7으로 다시 평가 | [scripts/Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb) | 1번 설치 후 첫 코드 셀 실행 |
+| 전체 실험과 재학습 | [scripts/Experiments.ipynb](scripts/Experiments.ipynb) | **모두 실행** → 설치, 학습, 결과 비교, 3D 재생 |
+| 제출한 K7으로 테스트와 새 영상 평가 | [scripts/Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb) | `MODE = "데모"` 그대로 **모두 실행** → 설치 후 재학습 없이 평가 |
+| Python 없이 3D 재생과 새 영상 평가 | [data/output/demo.html](data/output/demo.html) | [demo.zip](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)을 풀고 브라우저에서 열기 |
 
 ## 1. Python 버전과 설치 명령
 
-Python 3.12 64비트를 사용했다. VS Code에서 **파일 → 폴더 열기**로 `README.md`와 [requirements.txt](requirements.txt)가 있는 폴더를 연다. **터미널 → 새 터미널**에서 다음 명령을 실행한다.
+### VS Code에서 두 노트북 실행하기
+
+1. Python 3.12(64비트)와 VS Code의 Python, Jupyter 확장을 준비한다.
+2. **파일 → 폴더 열기**에서 압축을 푼 `ai-ml-final-project-main` 폴더를 연다. `README.md`, [requirements.txt](requirements.txt), `scripts`, `data`, `checkpoints`가 같은 위치에 있어야 한다. 노트북만 따로 복사하면 코드와 데이터를 불러올 수 없다.
+3. `scripts`에서 실행할 노트북 하나를 열고 오른쪽 위 **커널 선택**에서 Python 3.12 환경을 고른다. 프로젝트 전용 환경을 권장한다. VS Code가 `ipykernel` 설치를 요청하면 설치한다.
+4. **모두 실행**을 누른다. 첫 코드 셀이 선택한 커널에 `requirements.txt`의 패키지를 설치하고 OpenCV와 MediaPipe를 불러온다. **준비 완료**와 두 패키지의 버전이 출력되면 다음 셀로 넘어간다.
+
+처음 설치할 때는 인터넷 연결이 필요하며 PyTorch 다운로드에 시간이 걸릴 수 있다. 같은 환경에서 버전이 맞는 패키지는 다시 설치하지 않는다. 설치 후 커널 재시작 안내가 뜨면 **커널 다시 시작 → 모두 실행**을 선택한다.
+
+### 터미널에서 실행할 때만
+
+노트북에서 설치를 마쳤다면 같은 환경에서 아래 설치 명령을 다시 실행할 필요가 없다. 명령은 `README.md`가 있는 폴더에서 실행한다.
 
 ```bash
 python --version
 python -m pip install -r requirements.txt
 ```
 
-macOS에서 Python 3.12 실행 명령이 `python3.12`이면 아래 명령에서도 `python`을 `python3.12`로 바꾼다. 노트북은 VS Code의 Python과 Jupyter 확장을 설치한 후 오른쪽 위 **커널 선택**에서 패키지를 설치한 환경을 고른다.
+macOS에서 Python 3.12 명령이 `python3.12`이면 터미널 예시의 `python`을 `python3.12`로 바꾼다.
 
 ## 2. 학습 명령
 
-VS Code 왼쪽 탐색기에서 `scripts` 폴더를 펼치고 [Experiments.ipynb](scripts/Experiments.ipynb)를 연 뒤 **모두 실행**을 누른다. 전처리부터 모델 비교, 추가 실험(E01, V7, E02)까지 진행한다. 마지막 셀에서 재학습한 K7의 예측 결과를 3D로 확인한다.
+[scripts/Experiments.ipynb](scripts/Experiments.ipynb)에서 **모두 실행**을 누른다. 설치 후 전처리, 모델 학습과 비교, 추가 실험(E01, V7, E02)을 순서대로 진행한다. 마지막 셀에서 재학습한 K7의 예측 결과를 3D로 확인한다.
 
 **터미널**로 기본 실험을 재현할 때는 프로젝트 폴더에서 **p1_2 → p2 → p3 → p4** 순서로 실행한다.
 
@@ -49,31 +58,37 @@ python scripts/p4_predict.py --trained --compare
 
 ## 3. 데모 실행 방법
 
-### HTML을 직접 열어 새 영상 평가하기
+### 제출한 K7으로 실행하기
 
-1. [demo.zip](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)을 풀고 `demo.html`을 연다. 전체 프로젝트에서는 **data → output → demo.html**에 있다. WebGL 2가 켜진 최신 데스크톱 Chrome 또는 Edge를 권장한다.
-2. **영상 추가**를 눌러 한 사람의 전신이 1초 이상 보이는 MP4 또는 MOV(H.264, 512MB 이하)를 고른다. 짧게 촬영한 영상으로 먼저 확인하면 좋다.
-3. **평가하기**를 누른 뒤 관절 추출이 끝나면 예측 동작과 확률이 표시된다. 실제 동작을 선택하면 정답과 예측을 비교할 수 있다. 정답 입력은 선택 사항이다. HTML에서 관절을 추출하는 도중 **뒤로가기**를 누르면 평가를 중단하고 파일 선택 결과로 돌아간다.
-4. **구간별 결과 재생**으로 영상과 3D 관절을 함께 본다. **뒤로가기**는 직전 결과나 기록 목록으로 돌아간다. **영상 추가**로 다음 파일을 선택한다.
+[scripts/Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb)를 열고 기본값 `MODE = "데모"`를 유지한다. **모두 실행**을 누르거나 다음 두 코드 셀을 차례대로 실행한다.
 
-브라우저가 영상을 기기 안에서 처리한다. 새 결과는 기존 테스트 점수에 합산하지 않으며 창을 닫으면 사라진다. 영상이 열리지 않으면 H.264 MP4로 변환해 다시 선택한다.
+1. **설치 셀**에서 패키지 설치와 영상 처리 환경을 확인한다.
+2. **데모 셀**에서 [checkpoints/K7.pt](checkpoints/K7.pt)를 불러와 테스트 12편을 다시 평가한다. 출력된 **새 창에서 운동 동작 분류 열기**를 누른다.
 
-### 저장된 오답 확인하기
-
-- **테스트 기록 → T03 → 오답 다시 보기**를 누르면 측면 크런치를 런지로 분류한 7~8초 구간이 느리게 재생된다. T06에서는 크런치를 맞힌 장면을 볼 수 있다.
-- **3D 관절** 아래에서 양 무릎 사이 거리, 팔꿈치와 무릎 사이 거리, 좌우 무릎·발목 높이 차를 선택하면 해당 관절이 강조된다. 마우스로 드래그하거나 **90° 회전**을 눌러 시점을 바꾼다.
-
-### Python에서 같은 화면 열기
-
-[scripts/Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb)의 첫 코드 셀을 실행하거나 프로젝트 폴더에서 다음 명령을 실행한다. 두 방법 모두 재학습 없이 [checkpoints/K7.pt](checkpoints/K7.pt)로 테스트 결과를 다시 계산한다.
+터미널에서는 다음 명령으로 같은 화면을 열 수 있다.
 
 ```bash
 python scripts/p4_predict.py --saved
 ```
 
-자동으로 열리지 않으면 출력된 로컬 주소를 브라우저에서 연다. 이 주소를 사용할 때만 터미널이나 노트북 커널을 켜 둔다. 터미널에서는 `Ctrl+C`로 종료한다.
+브라우저가 자동으로 열리지 않으면 출력된 로컬 주소를 연다. 로컬 주소를 사용하는 동안은 노트북 커널이나 터미널을 켜 둔다. 터미널에서는 `Ctrl+C`로 종료한다.
 
-로컬 주소는 [p1_create_raw_keypoints.py](scripts/p1_create_raw_keypoints.py)와 PyTorch로 처리한다. HTML을 직접 열면 브라우저용 MediaPipe와 파일 안에 저장된 K7 가중치를 사용한다. 새 영상에서는 프레임을 읽고 좌표를 추출하는 방식에 따라 확률이 달라질 수 있다.
+### Python 없이 실행하기
+
+[demo.zip](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)을 풀고 `demo.html`을 연다. 전체 프로젝트에서는 **data → output → demo.html**에 있다. WebGL 2가 켜진 최신 데스크톱 Chrome 또는 Edge를 권장한다. 관절 추출기와 K7 가중치가 포함되어 있어 다운로드 후에는 인터넷 없이 실행할 수 있다.
+
+### 새 영상 평가하기
+
+1. **영상 추가**를 눌러 한 사람의 전신이 1초 이상 보이는 MP4 또는 MOV(H.264, 512MB 이하)를 고른다.
+2. **평가하기**를 누른다. 관절 추출이 끝나면 예측 동작과 확률이 표시된다. 실제 동작을 선택하면 정답과 예측을 비교할 수 있다.
+3. **구간별 결과 재생**으로 영상과 3D 관절을 함께 본다. **뒤로가기**로 직전 결과나 목록에 돌아간다. **영상 추가**로 다음 파일을 선택한다. HTML에서 관절을 추출하는 도중 **뒤로가기**를 누르면 평가를 중단할 수 있다.
+
+두 방식 모두 사용 중인 컴퓨터에서 영상을 처리하며 새 결과를 기존 테스트 점수에 합산하지 않는다. 로컬 주소에서는 [p1_create_raw_keypoints.py](scripts/p1_create_raw_keypoints.py)와 PyTorch를 사용한다. HTML을 직접 열면 브라우저용 MediaPipe와 저장된 K7 가중치를 사용한다. 영상에서 관절 좌표를 다시 추출하면 방식에 따라 확률이 달라질 수 있다.
+
+### 저장된 오답 확인하기
+
+- **테스트 기록 → T03 → 오답 다시 보기**를 누르면 측면 크런치를 런지로 분류한 7~8초 구간이 느리게 재생된다. T06에서는 크런치를 맞힌 장면을 볼 수 있다.
+- **3D 관절** 아래에서 양 무릎 사이 거리, 팔꿈치와 무릎 사이 거리, 좌우 무릎·발목 높이 차를 선택하면 해당 관절이 강조된다. 마우스로 드래그하거나 **90° 회전**을 눌러 시점을 바꾼다.
 
 ## 4. 결과 요약
 
