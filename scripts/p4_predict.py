@@ -1,4 +1,4 @@
-"""K7을 평가하고 data/output에 점수표와 3D 재생용 demo.html, demo.zip을 저장한다."""
+"""K7을 평가하고 점수표, 3D 재생과 새 영상 평가가 가능한 HTML 및 ZIP을 저장한다."""
 
 import argparse
 import sys
@@ -133,7 +133,7 @@ def export_viewer(model, source, dev_meta, dev_raw, test_meta, test_points, prob
         pose = up(dev_raw[row.source_id])
         q = predict(model, relation_input(pose))
         scenes[row.source_id] = scene(pose, q, "val", row.class_id)
-    return write_html(RUN / "demo.html", scenes, CLASSES, source)
+    return write_html(RUN / "demo.html", scenes, CLASSES, source, model)
 
 
 def classify_motion(model, raw, label=None):
@@ -146,7 +146,7 @@ def classify_motion(model, raw, label=None):
 
 
 def launch(page, model, *, notebook=False):
-    """화면을 만든 K7을 새 영상에도 그대로 쓴다."""
+    """로컬 실행은 Python으로, 저장 HTML은 같은 가중치를 넣은 브라우저에서 판정한다."""
     from scripts.p1_create_raw_keypoints import extract
 
     def analyze(video):
@@ -207,7 +207,7 @@ def new_motion(video=None, keypoints=None, label=None, trained=False):
     result = classify_motion(model, v, label)
     p = np.asarray(result["mean"])
     print("새 영상 예측", CLASSES[p.argmax()], f"{p.max():.1%}")
-    return write_html(RUN / "new.html", {"NEW": result}, CLASSES, source)
+    return write_html(RUN / "new.html", {"NEW": result}, CLASSES, source, model)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import numpy as np
 
 from scripts.p2_create_dataset import relations
+from utils.web_model import k7_layers, browser_files
 
 
 def display_pose(v):
@@ -42,15 +43,17 @@ def scene(v, q, group, target):
     }
 
 
-def render_html(payload):
+def render_html(payload, browser=""):
     template = Path(__file__).with_name("viewer.html.in").read_text(encoding="utf-8")
     data = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    template = template.replace("__BROWSER_FILES__", browser)
     return template.replace("__MOTION_DATA__", data.replace("<", r"\u003c"))
 
 
-def write_html(target, scenes, classes, source):
-    page = render_html({"scenes": scenes, "classes": classes, "source": source})
+def write_html(target, scenes, classes, source, model):
     target.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"scenes": scenes, "classes": classes, "source": source, "model": k7_layers(model)}
+    page = render_html(payload, browser_files(target.parent))
     target.write_bytes(page.encode("utf-8"))
     print("3D 결과 저장 →", target)
     # 기본 결과만 압축한다. 새로 고른 영상이나 개인별 평가 파일은 넣지 않는다.

@@ -4,15 +4,15 @@
 
 [**3D 시각화 HTML 다운로드**](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)　[**전체 프로젝트 다운로드**](https://github.com/yonghyewon/ai-ml-final-project/archive/refs/heads/main.zip)
 
-**저장된 결과만 볼 때**는 첫 번째 ZIP을 풀고 `demo.html`을 더블 클릭한다. Python 설치 없이 테스트 12편과 검증 6편을 재생할 수 있다. [HTML 원본 보기](data/output/demo.html)에서는 소스 코드를 확인할 수 있다.
+**바로 실행하려면** [demo.zip](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)을 내려받아 압축을 푼 뒤 **demo.html**을 Chrome 또는 Edge로 연다. **영상 추가**를 누르면 내 영상도 평가할 수 있다. 파일 안에 관절 추출기와 K7 모델이 들어 있어 다운로드 후에는 Python 설치나 인터넷 연결이 필요 없다.
 
-**재학습이나 새 영상 평가**는 전체 프로젝트 ZIP을 풀고 진행한다. 아래 경로는 `README.md`가 있는 폴더를 기준으로 한다.
+재학습하거나 Python으로 결과를 재현하려면 전체 프로젝트를 내려받아 압축을 푼다. 아래 경로는 `README.md`가 있는 폴더를 기준으로 한다.
 
 | 목적 | 열 파일 | 실행 방법 |
 |---|---|---|
-| 저장된 결과 재생 | `data/output/demo.html` | 압축을 푼 뒤 브라우저로 열기 |
-| 전체 실험 및 재학습 | [scripts/Experiments.ipynb](scripts/Experiments.ipynb) | 1번 설치 후 VS Code에서 **모두 실행** |
-| 제출 모델로 새 영상 평가 | [scripts/Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb) | 1번 설치 후 첫 코드 셀 실행 |
+| 새 영상 평가, 테스트 12편과 검증 6편 재생 | [data/output/demo.html](data/output/demo.html) | 압축을 푼 뒤 브라우저에서 열기. 3번 참고 |
+| 전체 실험과 재학습 | [scripts/Experiments.ipynb](scripts/Experiments.ipynb) | 1번 설치 후 VS Code에서 **모두 실행** |
+| 제출한 K7으로 다시 평가 | [scripts/Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb) | 1번 설치 후 첫 코드 셀 실행 |
 
 ## 1. Python 버전과 설치 명령
 
@@ -45,30 +45,35 @@ python scripts/p4_predict.py --trained --compare
 | p3 | [scripts/p3_train_mlp.py](scripts/p3_train_mlp.py) | 후보 14개와 대조군 1개를 시드 42, 7, 2026으로 학습 |
 | p4 | [scripts/p4_predict.py](scripts/p4_predict.py) | 재학습한 A, D, K7을 테스트 12편에서 비교하고 3D 화면 실행 |
 
-기존 영상의 관절 좌표는 저장되어 있다. 새 영상을 선택할 때만 [scripts/p1_create_raw_keypoints.py](scripts/p1_create_raw_keypoints.py)가 자동으로 관절 좌표를 추출한다.
+학습·검증·테스트용 관절 좌표는 저장소에 포함되어 있다. p4에서 `data/output/demo.html`과 `demo.zip`을 다시 만든다. 두 파일을 모두 지우면 다시 생성할 때 브라우저용 MediaPipe 파일을 내려받으므로 인터넷 연결이 필요하다.
 
 ## 3. 데모 실행 방법
 
-### 저장된 결과 보기
+### HTML을 직접 열어 새 영상 평가하기
 
-전체 프로젝트에서는 **data → output → demo.html** 순서로 찾아 Chrome 또는 Edge로 연다. p4를 실행하면 같은 폴더에 `demo.html`과 이를 압축한 `demo.zip`이 저장된다.
+1. [demo.zip](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)을 풀고 `demo.html`을 연다. 전체 프로젝트에서는 **data → output → demo.html**에 있다. WebGL 2가 켜진 최신 데스크톱 Chrome 또는 Edge를 권장한다.
+2. **영상 추가**를 눌러 한 사람의 전신이 1초 이상 보이는 MP4 또는 MOV(H.264, 512MB 이하)를 고른다. 짧게 촬영한 영상으로 먼저 확인하면 좋다.
+3. **평가하기**를 누른 뒤 관절 추출이 끝나면 예측 동작과 확률이 표시된다. 실제 동작을 선택하면 정답과 예측을 비교할 수 있다. 정답 입력은 선택 사항이다. HTML에서 관절을 추출하는 도중 **뒤로가기**를 누르면 평가를 중단하고 파일 선택 결과로 돌아간다.
+4. **구간별 결과 재생**으로 영상과 3D 관절을 함께 본다. **뒤로가기**는 직전 결과나 기록 목록으로 돌아간다. **영상 추가**로 다음 파일을 선택한다.
+
+브라우저가 영상을 기기 안에서 처리한다. 새 결과는 기존 테스트 점수에 합산하지 않으며 창을 닫으면 사라진다. 영상이 열리지 않으면 H.264 MP4로 변환해 다시 선택한다.
+
+### 저장된 오답 확인하기
 
 - **테스트 기록 → T03 → 오답 다시 보기**를 누르면 측면 크런치를 런지로 분류한 7~8초 구간이 느리게 재생된다. T06에서는 크런치를 맞힌 장면을 볼 수 있다.
 - **3D 관절** 아래에서 양 무릎 사이 거리, 팔꿈치와 무릎 사이 거리, 좌우 무릎·발목 높이 차를 선택하면 해당 관절이 강조된다. 마우스로 드래그하거나 **90° 회전**을 눌러 시점을 바꾼다.
 
-### 새 영상 평가
+### Python에서 같은 화면 열기
 
-VS Code에서 `scripts` 폴더의 [Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb)를 열고 첫 코드 셀을 실행한다. 터미널을 사용하는 경우 아래 명령 한 줄로 실행한다. 두 방법 모두 [checkpoints/K7.pt](checkpoints/K7.pt)를 불러오므로 재학습은 생략한다.
+[scripts/Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb)의 첫 코드 셀을 실행하거나 프로젝트 폴더에서 다음 명령을 실행한다. 두 방법 모두 재학습 없이 [checkpoints/K7.pt](checkpoints/K7.pt)로 테스트 결과를 다시 계산한다.
 
 ```bash
 python scripts/p4_predict.py --saved
 ```
 
-1. 브라우저가 자동으로 열리지 않으면 노트북 또는 터미널에 출력된 주소를 연다.
-2. **새 영상 평가 → 영상 추가**에서 한 사람의 전신이 1초 이상 보이는 MP4 또는 MOV(H.264)를 선택하고 **평가하기**를 누른다.
-3. 예측을 확인한 뒤 실제 동작을 선택하고 **구간별 결과 재생**을 누른다.
+자동으로 열리지 않으면 출력된 로컬 주소를 브라우저에서 연다. 이 주소를 사용할 때만 터미널이나 노트북 커널을 켜 둔다. 터미널에서는 `Ctrl+C`로 종료한다.
 
-평가하는 동안 터미널이나 노트북 커널을 켜 둔다. 새 영상은 실행한 컴퓨터에서 처리하며 기존 테스트 점수에 합산하지 않는다. 터미널에서 실행한 경우 `Ctrl+C`로 종료한다.
+로컬 주소는 [p1_create_raw_keypoints.py](scripts/p1_create_raw_keypoints.py)와 PyTorch로 처리한다. HTML을 직접 열면 브라우저용 MediaPipe와 파일 안에 저장된 K7 가중치를 사용한다. 새 영상에서는 프레임을 읽고 좌표를 추출하는 방식에 따라 확률이 달라질 수 있다.
 
 ## 4. 결과 요약
 
@@ -97,6 +102,8 @@ python scripts/p4_predict.py --saved
 | 제출한 최종 모델 | [checkpoints/K7.pt](checkpoints/K7.pt) |
 | 다시 학습한 모델 | [data/output/A.pt](data/output/A.pt), [data/output/D.pt](data/output/D.pt), [data/output/K7.pt](data/output/K7.pt) |
 | 3D 화면 생성과 재생 | [utils/visualize.py](utils/visualize.py), [utils/viewer.html.in](utils/viewer.html.in) |
+| 브라우저용 관절 추출과 K7 예측 | [utils/browser_k7.js](utils/browser_k7.js), [utils/web_model.py](utils/web_model.py) |
+| MediaPipe 배포 정보 | [utils/MEDIAPIPE_NOTICE.txt](utils/MEDIAPIPE_NOTICE.txt) |
 
 원본 영상과 제출용 데모 영상은 저장소에 포함하지 않았다.
 

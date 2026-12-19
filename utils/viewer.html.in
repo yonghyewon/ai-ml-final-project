@@ -119,31 +119,46 @@ h2{font-size:59px;line-height:1.35;letter-spacing:-2.5px}
 #modal code{display:block;padding:20px 22px;background:var(--bg);font-size:27px;color:var(--lime)}
 #local{white-space:nowrap}
 #message{max-width:92%;width:max-content}
+#headerBack{font-size:27px;display:flex;align-items:center;gap:15px;height:66px;padding:0 24px 0 20px;border:1px solid #3b4c5c;background:#15212c;border-radius:12px;color:var(--fg)}
+#headerBack:hover{color:var(--lime);border-color:var(--lime)}
+#headerBack svg{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#quickAdd{height:66px;min-width:204px;font-size:26px;border-radius:11px;padding:0 29px;margin-left:auto;gap:12px}
+#quickAdd .plus{font-size:34px}
+#busy progress{display:block;width:100%;height:12px;accent-color:var(--lime);margin:22px 0 14px}
+#progressText{font-size:23px}
+#local:has(#quickAdd:not([hidden])){display:flex;justify-content:flex-end}
+#location{color:var(--muted);font-size:23px}
+#location::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 15px 3px 0;background:var(--lime)}
+#choose{margin-top:52px}
+#again,#jump,#goRecords,#goNew{cursor:pointer}
 </style>
 </head>
 <body data-local="0">
 <main id="stage">
   <header>
-    <div class="brand">
+    <div style="width:410px">
+      <button id="headerBack" hidden><svg width="29" height="29" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>뒤로가기</button>
+    <div id="logo" class="brand">
       <svg viewBox="0 0 58 54" width="56" height="53" aria-hidden="true">
         <path d="M6 38L20 14L35 39L50 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
         <circle cx="6" cy="38" r="5.5"/><circle cx="20" cy="14" r="6.5"/><circle cx="35" cy="39" r="6.5"/><circle cx="50" cy="14" r="5.5"/>
       </svg>운동 동작 분류
+    </div>
     </div>
     <nav>
       <button id="newTab" class="active">새 영상 평가</button>
       <button id="recordsTab">테스트 기록</button>
       <button id="validationTab">검증 기록</button>
     </nav>
-    <div id="local"><i></i>HTML 뷰어　·　로컬 실행 중</div>
+    <div id="local"><span id="location"></span><button id="quickAdd" class="mainbutton" hidden><span class="plus" aria-hidden="true">＋</span>영상 추가</button></div>
   </header>
   <section id="home">
     <div id="pick">
       <div class="over">VIDEO INPUT</div>
       <h1>새 영상 평가</h1>
       <p>한 사람의 전신이 나오는 영상을 선택하세요.</p>
-      <button class="mainbutton" id="choose"><span class="plus">＋</span>영상 추가</button>
-      <p class="hint">MP4 · MOV　 /　 1초 이상</p>
+      <button class="mainbutton" id="choose"><span class="plus" aria-hidden="true">＋</span>영상 추가</button>
+      <p class="hint">MP4 · MOV (H.264)　 /　 1초 이상</p>
     </div>
     <div id="showcase"><canvas width="1020" height="682" id="thumbs"></canvas></div>
   </section>
@@ -162,11 +177,11 @@ h2{font-size:59px;line-height:1.35;letter-spacing:-2.5px}
             <button id="change" class="minorbutton">파일 변경</button>
           </div>
         </div>
-        <div id="busy" hidden><div class="busyrow"><span class="load"></span>동작을 평가하고 있습니다</div><p>영상을 처리하는 동안 이 창을 열어 두세요.</p></div>
+        <div id="busy" hidden><div class="busyrow"><span class="load"></span>동작을 평가하고 있습니다</div><progress id="progress" max="1" aria-label="평가 진행률"></progress><p id="progressText" role="status"></p></div>
         <div id="answer" hidden>
           <div class="fileRow"><span>영상 전체 예측</span></div>
           <div class="res"><strong id="prediction"></strong><b id="confidence"></b></div>
-          <div class="fileRow"><span>실제 동작 선택</span><small>정답 비교용</small></div>
+          <div class="fileRow"><span>실제 동작 선택</span><small>선택 사항 · 정답 비교용</small></div>
           <div id="answers"><button>스쿼트</button><button>포워드 런지</button><button>스탠딩 사이드 크런치</button></div>
           <div class="actionrow"><button id="play" class="mainbutton"><span class="playico"></span>구간별 결과 재생</button><button id="replace" class="minorbutton">새 영상 추가</button></div>
         </div>
@@ -194,7 +209,7 @@ h2{font-size:59px;line-height:1.35;letter-spacing:-2.5px}
     <button class="hot" id="prev" aria-label="이전 구간"></button>
     <button class="hot" id="next" aria-label="다음 구간"></button>
     <button class="hot" id="goNew" aria-label="새 영상 추가"></button>
-    <button class="hot" id="goRecords" aria-label="테스트 기록"></button>
+    <button class="hot" id="goRecords" aria-label="뒤로가기"></button>
     <button class="hot" id="again" aria-label="오답 다시 보기"></button>
     <button class="hot" id="toggle" aria-label="재생 및 일시정지"></button>
     <button class="hot" id="speed" aria-label="재생 속도"></button>
@@ -215,6 +230,7 @@ h2{font-size:59px;line-height:1.35;letter-spacing:-2.5px}
   <div id="message" role="alert" hidden></div>
   <input id="file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" hidden>
 </main>
+__BROWSER_FILES__
 <script type="application/json" id="payload">__MOTION_DATA__</script>
 <script>
 'use strict';
@@ -233,6 +249,8 @@ const online=document.body.dataset.local==='1' && location.protocol==='http:';
 const groups={test:'테스트',val:'검증',new:'새 영상'};
 let repeatEnd=null,group='test',angle=0,mark=true,selection=0;
 let errors=[],matrix=[],drag=null;
+let task=null,subview='sendArea',returnTo=null,listFromSubmit=false;
+const single=Boolean(payload.scenes?.NEW);
 const markers=['elbow','knees','kneeGap','ankle'];
 const metricLabels=['팔꿈치–무릎','양 무릎 사이','무릎 높이 차','발목 높이 차'];
 const isVideo=()=>active===info && clip!==null;
@@ -356,6 +374,12 @@ function poseCards(c,w,h,data,showNames=true){
   })
 }
 function showcase(){
+  if(single){
+    const s=tests.NEW;
+    const cards=[0,.5,1].map(f=>({pose:s.pose[Math.round((s.pose.length-1)*f)],name:'',angle:-.3}));
+    poseCards($('thumbs').getContext('2d'),1020,682,cards,false);
+    return;
+  }
   const c=$('thumbs').getContext('2d');const ls=['T01','T02','T06'];
   const indices=ls.map((k,i)=>{
     const list=tests[k].pose, heights=list.map(p=>i===2?-Math.abs(p[11][1]-p[12][1]):p[0][1]);
@@ -461,10 +485,8 @@ function render(f,drawable=video){
   line(c,[1172,0],[1172,1080],lineColor,2);
   // 현재 구간의 결과와 영상 전체의 판정을 다른 영역에 표시한다.
   const x=1220,r=1870,w=r-x;
-  rect(c,1475,33,177,66,11,panel,'#364451',1.5);
-  text(c,s.group==='val'?'검증 기록':payload.scenes.NEW?'처음부터':'테스트 기록',1563,65,23,650,white,'center');
-  rect(c,1672,33,200,66,11,panel,'#364451',1.5);
-  text(c,online?'＋  영상 추가':'새 영상 평가',1772,65,23,650,white,'center');
+  smallButton('goRecords','←  뒤로가기');
+  smallButton('goNew','＋  영상 추가',lime);
   text(c,isFile?title:groups[s.group]+'  '+title,x,66,25,600,muted,'left',234);
   text(c,'실제 동작',x,162,27,500,muted);
   text(c,known?names[truth]:'미지정',r,161,35,700,white,'right',493,-1.3);
@@ -529,53 +551,103 @@ function show(name){
   for(const id of ['home','submit','history','player'])$(id).hidden=id!==name;
   $('recordsTab').classList.toggle('active',name==='history'&&group==='test');
   $('validationTab').classList.toggle('active',name==='history'&&group==='val');
-  $('newTab').classList.toggle('active',name!=='history')
+  $('newTab').classList.toggle('active',name!=='history');
+  $('headerBack').hidden=name==='home'||name==='player';
+  $('logo').hidden=name!=='home';
+  $('quickAdd').hidden=name!=='history';
+  $('location').hidden=name==='history';
+  document.querySelector('header').inert=name==='player';
+  if(name!=='player')active=null;
 }
 function state(name){
+  subview=name;
   for(const id of ['sendArea','busy','answer'])$(id).hidden=id!==name;
   $('newTab').disabled=$('recordsTab').disabled=$('validationTab').disabled=name==='busy';
   $('fileTitle').textContent=name==='answer'?'RESULT':'VIDEO INPUT';
 }
 function chooseFile(){
-  if(!online)return offlineHelp();
   if(pending)return;
-  $('file').value='';$('file').click()
+  if(mode==='player' && playing)toggle();
+  $('file').value='';$('file').click();
+}
+function resetFile(){
+  pause();
+  video.removeAttribute('src');video.load();
+  if(objectURL)URL.revokeObjectURL(objectURL);
+  objectURL=null;clip=null;info=null;
 }
 async function prepare(file){
   if(!file||pending)return;
-  if(!online)return offlineHelp();
   notice('');
   if(!/\.(mp4|mov)$/i.test(file.name))return notice('MP4 또는 MOV를 선택하세요.');
   if(file.size>512*1024*1024)return notice('512MB 이하의 영상으로 다시 시도하세요.');
-  pause();if(objectURL)URL.revokeObjectURL(objectURL);
-  clip=file;info=null;
-  objectURL=URL.createObjectURL(new Blob([file],{type:'video/mp4'}));
-  video.src=objectURL;
+  // 먼저 읽을 수 있는지 검사해 취소하거나 확장자가 잘못된 경우 이전 결과를 유지한다.
+  const candidate=URL.createObjectURL(new Blob([file],{type:'video/mp4'}));
+  const probe=document.createElement('video');
+  probe.muted=true;probe.playsInline=true;
+  pending=true;
   try{
     await new Promise((ok,fail)=>{
-      video.onloadeddata=ok;video.onerror=fail;video.load()
+      probe.onloadeddata=ok;probe.onerror=fail;probe.src=candidate;probe.load();
     });
-    if(!Number.isFinite(video.duration)||video.duration<1)throw Error();
+    if(!Number.isFinite(probe.duration)||probe.duration<1||!probe.videoWidth)throw Error();
+  }catch(e){
+    URL.revokeObjectURL(candidate);notice('전신이 1초 이상 보이는 H.264 MP4 또는 MOV를 사용하세요.');
+    return;
+  }finally{
+    pending=false;
+    probe.onloadeddata=probe.onerror=null;
+    probe.removeAttribute('src');probe.load();
+  }
+  if(mode==='player'&& !isVideo())returnTo={name:'player',item:active,title,frame:current};
+  else if(mode==='history')returnTo={name:mode,group};
+  else if(mode!=='submit')returnTo=null;
+  listFromSubmit=false;
+  resetFile();
+  clip=file;objectURL=candidate;video.src=objectURL;
+  pending=true;
+  try{
+    await new Promise((ok,fail)=>{
+      video.onloadeddata=ok;video.onerror=fail;video.load();
+    });
     $('filename').textContent=file.name;
     $('meta').textContent=video.videoWidth+' × '+video.videoHeight+'　 /　 '+video.duration.toFixed(2)+'초';
-    state('sendArea');show('submit');
-  }catch(err){show('home');notice('1초 이상인 H.264 MP4 또는 MOV를 사용하세요.')}
+    pending=false;state('sendArea');show('submit');
+  }catch(e){
+    pending=false;resetFile();show('home');notice('영상을 불러올 수 없습니다. H.264 MP4로 변환해 주세요.');
+  }finally{video.onloadeddata=video.onerror=null}
 }
 async function getPrediction(){
   if(!clip||pending)return;
   const ext=clip.name.split('.').pop().toLowerCase();
   notice('');pending=true;state('busy');
+  task=new AbortController();
+  $('progress').removeAttribute('value');
+  $('progressText').textContent=online?'이 컴퓨터에서 영상을 분석하고 있습니다.':'브라우저에서 관절 추출기를 준비하고 있습니다.';
   try{
-    const res=await fetch('/predict/'+ext,{method:'POST',body:clip,headers:{'X-Local-Video':'1'}});
-    const data=await res.json();
-    if(!res.ok)throw Error(data.error||'서버에 연결할 수 없습니다.');
-    info=data;
+    if(online){
+      const res=await fetch('/predict/'+ext,{method:'POST',body:clip,headers:{'X-Local-Video':'1'},signal:task.signal});
+      const data=await res.json();
+      if(!res.ok)throw Error(data.error||'서버에 연결할 수 없습니다.');
+      info=data;
+    }else{
+      info=await BrowserK7.evaluate(video,payload.model,(i,n)=>{
+        $('progress').value=i/n;
+        $('progressText').textContent='3D 관절 추출　'+i+' / '+n+' 프레임　·　'+Math.round(i/n*100)+'%';
+      },task.signal);
+    }
     const i=best(info.mean);
     $('prediction').textContent=names[i];$('confidence').textContent=pc(info.mean[i]);
     for(const b of $('answers').children)b.classList.remove('selected');
-    state('answer');
-  }catch(e){state('sendArea');notice(e.message)}
-  finally{pending=false}
+    video.currentTime=info.offset||0;state('answer');
+  }catch(e){
+    if(e.name==='AbortError')return;
+    state('sendArea');video.currentTime=0;
+    notice(online&&e instanceof TypeError?'Python 실행이 종료됐습니다. 저장된 demo.html을 열거나 p4를 다시 실행하세요.':e.message);
+  }finally{
+    if(task.signal.aborted){state('sendArea');video.currentTime=0}
+    pending=false;task=null;
+  }
 }
 function pause(){token++;playing=false;video.pause()}
 function openScene(label,item,frame=null){
@@ -616,16 +688,42 @@ function playFrom(i){
   requestAnimationFrame(draw)
 }
 function toggle(){if(playing){pause();render(current)}else playFrom(current)}
-function newMovie(){show('home')}
-function historyView(name='test'){
-  if(payload.scenes.NEW)return playFrom(0);
-  group=name;populate();show('history')
+function newMovie(){
+  if(pending)return;
+  if(mode==='history' && listFromSubmit && clip){
+    listFromSubmit=false;show('submit');return;
+  }
+  if(mode==='submit')return;
+  show('home');
 }
-$('choose').onclick=$('change').onclick=$('replace').onclick=$('goNew').onclick=chooseFile;
-$('newTab').onclick=newMovie;
+function historyView(name='test'){
+  if(single||pending)return;
+  if(mode==='submit'||isVideo())listFromSubmit=true;
+  else if(mode==='home')listFromSubmit=false;
+  group=name;populate();show('history');
+}
+function goBack(){
+  if(!$('modal').hidden){$('close').click();return}
+  if(pending){if(task)task.abort();return}
+  if(mode==='player'){
+    if(isVideo()){show('submit');state('answer');return}
+    if(single){show('home');return}
+    historyView(active.group);return;
+  }
+  if(mode==='history'){newMovie();return}
+  if(mode!=='submit')return;
+  if(subview==='answer'){video.currentTime=0;state('sendArea');return}
+  const prev=returnTo;
+  resetFile();returnTo=null;listFromSubmit=false;
+  if(prev?.name==='player')openScene(prev.title,prev.item,prev.frame);
+  else if(prev?.name==='history')historyView(prev.group);
+  else show('home');
+}
+$('choose').onclick=$('quickAdd').onclick=$('change').onclick=$('replace').onclick=$('goNew').onclick=chooseFile;
+$('newTab').onclick=()=>single && mode==='home'?openScene('NEW',tests.NEW,0):newMovie();
 $('recordsTab').onclick=()=>historyView();
 $('validationTab').onclick=()=>historyView('val');
-$('goRecords').onclick=()=>historyView(active.group==='val'?'val':'test');
+$('goRecords').onclick=$('headerBack').onclick=goBack;
 $('file').onchange=e=>prepare(e.target.files[0]);
 $('run').onclick=getPrediction;
 [...$('answers').children].forEach((b,i)=>{
@@ -699,12 +797,6 @@ $('rotate').onpointermove=e=>{
   redraw();
 };
 $('rotate').onlostpointercapture=()=>{drag=null};
-function offlineHelp(){
-  if(playing)toggle();
-  $('modalTitle').textContent='새 영상 평가';
-  $('matrix').innerHTML='<p>이 HTML에서는 저장된 결과를 재생할 수 있습니다. 새 영상은 전체 프로젝트를 내려받아 README 1번에 따라 설치한 뒤 아래 명령으로 평가하세요.</p><code>python scripts/p4_predict.py '+(payload.source==='data/output/K7.pt'?'--trained':'--saved')+'</code>';
-  $('explain').hidden=true;$('modal').hidden=false;$('close').focus()
-}
 $('matrixButton').onclick=()=>{
   const labs=['스쿼트','포워드 런지','크런치'];
   $('modalTitle').textContent=groups[group]+' 영상 혼동 행렬';
@@ -717,14 +809,11 @@ $('close').onclick=()=>{$('modal').hidden=true};
 $('modal').onclick=e=>{if(e.target===$('modal'))$('close').click()};
 addEventListener('keydown',e=>{
   if(!$('modal').hidden){if(e.key==='Escape')$('close').click();return}
+  if(e.key==='Escape'){e.preventDefault();goBack();return}
   if(mode!=='player')return;
-  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.code==='Space' && e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
   if(e.key==='ArrowLeft')moveWindow(-1);
   if(e.key==='ArrowRight')moveWindow(1);
-  if(e.key==='Escape'){
-    if(isVideo())show('submit');
-    else if(!payload.scenes.NEW)historyView(active.group);
-  }
 });
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();if(!pending)prepare(e.dataTransfer.files[0])});
@@ -739,12 +828,15 @@ function start(){
     return;
   }
   tests=payload.scenes;names=payload.classes;
-  if(!online)$('local').textContent='HTML 뷰어　·　저장된 결과';
+  $('location').textContent=online?'Python　·　로컬 실행 중':'브라우저에서 직접 평가';
   if(tests.NEW){
+    showcase();
+    $('recordsTab').hidden=$('validationTab').hidden=true;
+    $('newTab').textContent='저장 결과 보기';
     openScene('NEW',tests.NEW,0);
   }else{
     showcase();populate();
-    if(!online)historyView();
+    show('home');
   }
   document.body.dataset.loaded='yes';
 }
