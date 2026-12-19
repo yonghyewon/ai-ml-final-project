@@ -1,4 +1,4 @@
-"""선택 사항. 내 컴퓨터에 있는 새 영상 한 편을 MediaPipe 3D 좌표로 변환한다."""
+"""p4의 새 영상 평가에서만 MediaPipe로 프레임별 3D 관절 좌표를 추출한다."""
 
 import argparse
 from pathlib import Path

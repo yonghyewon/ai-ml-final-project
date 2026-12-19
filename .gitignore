@@ -37,6 +37,7 @@ data/output/*
 !data/output/sc07_probe.csv
 !data/output/waiting.csv
 !data/output/demo.html
+!data/output/demo.zip
 !data/output/demo.png
 !data/output/kernels.png
 !data/output/k7_learning.png

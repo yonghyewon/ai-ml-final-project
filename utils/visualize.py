@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import threading
 import webbrowser
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import numpy as np
 
@@ -50,8 +51,14 @@ def render_html(payload):
 def write_html(target, scenes, classes, source):
     page = render_html({"scenes": scenes, "classes": classes, "source": source})
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(page, encoding="utf-8")
+    target.write_bytes(page.encode("utf-8"))
     print("3D 결과 저장 →", target)
+    # 기본 결과만 압축한다. 새로 고른 영상이나 개인별 평가 파일은 넣지 않는다.
+    if target.name == "demo.html" and "NEW" not in scenes:
+        archive = target.with_suffix(".zip")
+        with ZipFile(archive, "w") as z:
+            z.writestr(ZipInfo(target.name), target.read_bytes(), compress_type=ZIP_DEFLATED)
+        print("HTML 압축 파일 →", archive)
     return target
 
 

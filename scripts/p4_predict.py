@@ -1,4 +1,4 @@
-"""K7의 구간별 확률을 계산하고 영상 단위 성능과 3D 재생 화면을 저장한다."""
+"""K7을 평가하고 data/output에 점수표와 3D 재생용 demo.html, demo.zip을 저장한다."""
 
 import argparse
 import sys
@@ -222,7 +222,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--label", type=int, choices=range(3), help="선택. 0 스쿼트, 1 런지, 2 크런치"
     )
-    parser.add_argument("--export-only", action="store_true", help="평가 결과만 저장하고 종료")
+    parser.add_argument("--export-only", action="store_true", help="브라우저를 열지 않고 결과를 저장한다. 기본 평가 시 demo.html과 demo.zip을 함께 만든다.")
     args = parser.parse_args()
     if args.video or args.keypoints:
         if args.compare:

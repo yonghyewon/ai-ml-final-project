@@ -702,7 +702,7 @@ $('rotate').onlostpointercapture=()=>{drag=null};
 function offlineHelp(){
   if(playing)toggle();
   $('modalTitle').textContent='새 영상 평가';
-  $('matrix').innerHTML='<p>저장한 결과는 지금 이 창에서 볼 수 있습니다. 새 영상을 평가하려면 프로젝트 폴더의 터미널에서 아래 명령을 실행하고 새로 열린 창에서 영상을 선택하세요.</p><code>python scripts/p4_predict.py '+(payload.source==='data/output/K7.pt'?'--trained':'--saved')+'</code>';
+  $('matrix').innerHTML='<p>이 HTML에서는 저장된 결과를 재생할 수 있습니다. 새 영상은 전체 프로젝트를 내려받아 README 1번에 따라 설치한 뒤 아래 명령으로 평가하세요.</p><code>python scripts/p4_predict.py '+(payload.source==='data/output/K7.pt'?'--trained':'--saved')+'</code>';
   $('explain').hidden=true;$('modal').hidden=false;$('close').focus()
 }
 $('matrixButton').onclick=()=>{

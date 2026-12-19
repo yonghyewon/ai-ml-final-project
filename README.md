@@ -2,15 +2,17 @@
 
 영상에서 추출한 3D 관절 좌표로 스쿼트, 포워드 런지, 스탠딩 사이드 크런치를 구분한다. 한 영상에 한 가지 동작이 반복되는 경우를 대상으로 한다.
 
-[**프로젝트 ZIP 다운로드**](https://github.com/yonghyewon/ai-ml-final-project/archive/refs/heads/main.zip) 또는 저장소 상단의 **Code → Download ZIP**을 선택한 뒤 압축을 푼다. 아래 경로는 `README.md`가 있는 폴더를 기준으로 한다.
+[**3D 시각화 HTML 다운로드**](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip)　[**전체 프로젝트 다운로드**](https://github.com/yonghyewon/ai-ml-final-project/archive/refs/heads/main.zip)
+
+**저장된 결과만 볼 때**는 첫 번째 ZIP을 풀고 `demo.html`을 더블 클릭한다. Python 설치 없이 테스트 12편과 검증 6편을 재생할 수 있다. [HTML 원본 보기](data/output/demo.html)에서는 소스 코드를 확인할 수 있다.
+
+**재학습이나 새 영상 평가**는 전체 프로젝트 ZIP을 풀고 진행한다. 아래 경로는 `README.md`가 있는 폴더를 기준으로 한다.
 
 | 목적 | 열 파일 | 실행 방법 |
 |---|---|---|
 | 저장된 결과 재생 | `data/output/demo.html` | 압축을 푼 뒤 브라우저로 열기 |
 | 전체 실험 및 재학습 | [scripts/Experiments.ipynb](scripts/Experiments.ipynb) | 1번 설치 후 VS Code에서 **모두 실행** |
 | 제출 모델로 새 영상 평가 | [scripts/Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb) | 1번 설치 후 첫 코드 셀 실행 |
-
-저장된 결과는 Python 설치 없이 볼 수 있다. GitHub에서 HTML 파일을 클릭하면 소스가 보이므로 압축을 푼 폴더에서 연다.
 
 ## 1. Python 버전과 설치 명령
 
@@ -49,7 +51,7 @@ python scripts/p4_predict.py --trained --compare
 
 ### 저장된 결과 보기
 
-압축을 푼 폴더에서 **data → output → demo.html** 순서로 찾아 Chrome 또는 Edge로 연다. **테스트 기록**에서 12편, **검증 기록**에서 6편을 재생할 수 있다.
+전체 프로젝트에서는 **data → output → demo.html** 순서로 찾아 Chrome 또는 Edge로 연다. p4를 실행하면 같은 폴더에 `demo.html`과 이를 압축한 `demo.zip`이 저장된다.
 
 - **테스트 기록 → T03 → 오답 다시 보기**를 누르면 측면 크런치를 런지로 분류한 7~8초 구간이 느리게 재생된다. T06에서는 크런치를 맞힌 장면을 볼 수 있다.
 - **3D 관절** 아래에서 양 무릎 사이 거리, 팔꿈치와 무릎 사이 거리, 좌우 무릎·발목 높이 차를 선택하면 해당 관절이 강조된다. 마우스로 드래그하거나 **90° 회전**을 눌러 시점을 바꾼다.
@@ -111,6 +113,6 @@ python scripts/p4_predict.py --saved
 | 학습 곡선, 필터 크기 비교, 혼동 행렬 | [k7_learning.png](data/output/k7_learning.png), [kernels.png](data/output/kernels.png), [confusion.png](data/output/confusion.png) |
 | 필터 크기 비교와 혼동 행렬의 벡터 이미지 | [kernels.svg](data/output/kernels.svg), [confusion.svg](data/output/confusion.svg) |
 | SC07 특징별 분석과 정지 구간 실험 | [sc07_probe.csv](data/output/sc07_probe.csv), [waiting.csv](data/output/waiting.csv) |
-| 3D 재생 화면과 T03 오답 예시 | `demo.html`, [demo.png](data/output/demo.png) |
+| 3D 재생 화면과 T03 오답 예시 | [demo.html](data/output/demo.html), [demo.zip](https://github.com/yonghyewon/ai-ml-final-project/raw/refs/heads/main/data/output/demo.zip), [demo.png](data/output/demo.png) |
 
 ![K7이 측면 크런치를 런지로 분류한 T03 구간](data/output/demo.png)
