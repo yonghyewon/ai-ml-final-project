@@ -2,11 +2,13 @@
 
 스쿼트, 포워드 런지, 스탠딩 사이드 크런치를 분류한다. 한 영상에 한 동작이 반복되는 경우를 대상으로 한다.
 
-**데모 영상과 같은 화면을 열려면 1번을 설치한 뒤 3번을 실행한다.** 저장된 K7과 테스트 12편의 관절 좌표가 포함되어 있어 원본 영상 없이 확인할 수 있다. 학습부터 재현할 때는 1번과 2번을 순서대로 실행한다.
+**저장된 결과 바로 보기** · [프로젝트 ZIP 다운로드](https://github.com/yonghyewon/ai-ml-final-project/archive/refs/heads/main.zip) → 압축 풀기 → `data` → `output` → `demo.html` 더블 클릭. Python 설치 없이 테스트 12편과 검증 6편의 3D 동작을 재생할 수 있다.
+
+새 영상은 1번 설치 후 3번에서 평가한다. 학습부터 재현하려면 1번과 2번을 순서대로 실행한다.
 
 ## 1. Python 버전과 설치 명령
 
-Python 3.12 64비트를 사용했다. GitHub의 **Code → Download ZIP**으로 내려받아 압축을 푼다. VS Code에서 이 README와 `requirements.txt`가 함께 있는 폴더를 열고 **터미널 → 새 터미널**에서 실행한다.
+Python 3.12 64비트를 사용했다. 위 ZIP 링크가 열리지 않으면 저장소 상단의 **Code → Download ZIP**으로 내려받아 압축을 푼다. VS Code에서 이 README와 `requirements.txt`가 함께 있는 폴더를 열고 **터미널 → 새 터미널**에서 실행한다.
 
 ```bash
 python --version
@@ -37,7 +39,13 @@ python scripts/p4_predict.py --trained --compare
 
 ## 3. 데모 실행 방법
 
-프로젝트 폴더에서 다음 명령을 실행한다. 2번의 재학습은 생략할 수 있다.
+**저장된 결과 재생**
+
+압축을 푼 폴더에서 `data/output/demo.html`을 Chrome 또는 Edge로 연다. 3D 관절과 예측 결과는 파일에 들어 있다. GitHub의 파일 보기 화면에서는 재생되지 않는다.
+
+**새 영상 평가**
+
+프로젝트 폴더에서 다음 명령을 실행한다. 저장된 K7을 사용하므로 2번의 재학습은 생략할 수 있다.
 
 ```bash
 python scripts/p4_predict.py --saved
@@ -50,8 +58,6 @@ python scripts/p4_predict.py --saved
 - **새 영상 평가 → 영상 추가 → 평가하기**에서 한 사람의 전신이 1초 이상 보이는 H.264 MP4 또는 MOV를 선택한다. 예측을 확인한 뒤 실제 동작을 고르고 **구간별 결과 재생**을 누른다. 새 영상은 컴퓨터에서만 처리하며 기존 테스트 점수에 합치지 않는다.
 
 [Demo_and_Training.ipynb](scripts/Demo_and_Training.ipynb)는 첫 코드 셀만 실행한다. 두 노트북 모두 출력된 링크로 화면을 크게 열 수 있다. 새 영상을 평가하는 동안 커널을 유지한다.
-
-저장된 결과만 볼 때는 [data/output/demo.html](data/output/demo.html)을 내려받아 브라우저에서 연다. 이 파일만 열면 테스트와 검증 기록을 재생할 수 있다. **새 파일을 평가하려면 위 명령 또는 노트북을 실행한다.**
 
 ## 4. 결과 요약
 
